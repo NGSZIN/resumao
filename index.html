@@ -213,6 +213,18 @@
     .fixa{display:none}
   }
 
+
+  /* ============ VÍDEO ============ */
+  .demo{background:var(--mint)}
+  .demo-grid{display:grid;gap:26px;align-items:center}
+  .demo .mut{color:var(--mut);font-size:16px}
+  .demo-lista{list-style:none;padding:0;margin:16px 0 0}
+  .demo-lista li{display:flex;gap:10px;align-items:center;font-weight:700;padding:5px 0}
+  .demo-lista li:before{content:"✓";flex:0 0 22px;height:22px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font-size:12px}
+  .celular{width:min(78%,300px);margin:0 auto;border-radius:40px;padding:10px;background:#121d16;box-shadow:0 30px 60px rgba(20,37,26,.35),inset 0 0 0 2px #2c3d31;position:relative}
+  .celular:before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:70px;height:18px;border-radius:12px;background:#121d16;z-index:2}
+  .celular video{display:block;width:100%;aspect-ratio:390/664;object-fit:cover;border-radius:31px;background:#f3f6f1}
+  @media (min-width:880px){.demo-grid{grid-template-columns:1fr 1fr;gap:56px}.celular{width:300px}}
   /* ============ ANIMAÇÕES ============ */
   @keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
   .hero .chip,.hero h1,.hero .sub,.hero .comprar,.hero .capa-wrap{animation:entra .8s cubic-bezier(.2,.8,.2,1) both}
@@ -320,6 +332,28 @@
     </div>
     <p class="dica">↔ Arraste para ver mais páginas</p>
     <div class="cta-row"><a class="btn js-checkout" href="#oferta">Quero o Resumão completo</a></div>
+  </div>
+</section>
+
+<!-- ============ VÍDEO DO TALHÃO ============ -->
+<section class="demo">
+  <div class="wrap">
+    <div class="demo-grid">
+      <div class="demo-txt">
+        <span class="eyebrow">Bônus vitalício</span>
+        <h2 style="margin-top:10px">Veja o Talhão funcionando</h2>
+        <p class="mut">O planner que vem com o Resumão. Você cadastra a data da prova, monta o dia de estudo com um toque, estuda com o timer de foco e anota cada erro para revisar.</p>
+        <ul class="demo-lista">
+          <li>Abre no navegador do celular, sem cadastro</li>
+          <li>Dia de estudo pronto, no método do Resumão</li>
+          <li>Seu para sempre, sem mensalidade</li>
+        </ul>
+      </div>
+      <div class="celular">
+        <video src="img/talhao-demo.mp4" poster="img/talhao-demo.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demonstração do planner Talhão"></video>
+      </div>
+    </div>
+    <div class="cta-row"><a class="btn js-checkout" href="#oferta">Quero o Resumão + Talhão</a></div>
   </div>
 </section>
 
@@ -450,7 +484,7 @@
 
   // Animações ao rolar
   (function () {
-    var grupos = [".recursos h2", ".rc", ".teste h2", ".quiz", "section h2", ".normas span", ".shots figure", ".ticket", ".valor .por", ".garantia", "details", ".cta-row"];
+    var grupos = [".celular", ".demo-lista li", ".recursos h2", ".rc", ".teste h2", ".quiz", "section h2", ".normas span", ".shots figure", ".ticket", ".valor .por", ".garantia", "details", ".cta-row"];
     var vistos = new Set();
     grupos.forEach(function (sel) {
       var els = document.querySelectorAll(sel);
