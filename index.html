@@ -225,6 +225,29 @@
   .celular:before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:70px;height:18px;border-radius:12px;background:#121d16;z-index:2}
   .celular video{display:block;width:100%;aspect-ratio:390/664;object-fit:cover;border-radius:31px;background:#f3f6f1}
   @media (min-width:880px){.demo-grid{grid-template-columns:1fr 1fr;gap:56px}.celular{width:300px}}
+
+  /* ============ GALERIA ============ */
+  .galeria{position:relative}
+  .zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative;border-radius:16px}
+  .zoom .lupa{position:absolute;right:10px;bottom:10px;background:rgba(18,29,22,.85);color:#f3e3b5;font-size:12px;font-weight:700;padding:6px 10px;border-radius:99px}
+  .seta{position:absolute;top:calc(50% - 30px);z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--forest);font-size:26px;line-height:1;box-shadow:var(--shadow);cursor:pointer;display:grid;place-items:center}
+  .seta.ant{left:-6px} .seta.prox{right:-6px}
+  .seta[disabled]{opacity:0;pointer-events:none}
+  .pontos{display:flex;justify-content:center;gap:8px;margin-top:4px}
+  .pontos i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .2s}
+  .pontos i.on{width:22px;border-radius:8px;background:var(--leaf)}
+  .dica{justify-content:center;margin-top:10px}
+  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(10,16,12,.92);display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .25s}
+  .lightbox.on{opacity:1;pointer-events:auto}
+  .lightbox img{max-width:min(100%,1000px);max-height:88vh;border-radius:12px;box-shadow:0 30px 60px rgba(0,0,0,.5);transform:scale(.96);transition:transform .25s}
+  .lightbox.on img{transform:none}
+  .lightbox .fechar{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
+  .lightbox p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#c8d2c8;font-size:14px;font-weight:600}
+  @media (min-width:880px){
+    .paginas{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;overflow:visible}
+    .paginas figure{max-width:none}
+    .galeria .seta,.pontos{display:none}
+  }
   /* ============ ANIMAÇÕES ============ */
   @keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
   .hero .chip,.hero h1,.hero .sub,.hero .comprar,.hero .capa-wrap{animation:entra .8s cubic-bezier(.2,.8,.2,1) both}
@@ -324,13 +347,18 @@
     <div class="normas">
       <span><b>Lei 8.171/91</b> · SUASA</span><span><b>Dec. 24.114/34</b> · Sanidade vegetal</span><span><b>Lei 14.785/23</b> · Agrotóxicos</span><span><b>Lei 10.711/03</b> · Sementes</span><span><b>Lei 9.972/00</b> · Classificação</span><span><b>Lei 6.894/80</b> · Fertilizantes</span><span><b>Lei 14.515/22</b> · Autocontrole</span>
     </div>
-    <div class="shots" aria-label="Páginas do Resumão">
-      <figure><img src="img/mapa.jpg" alt="Página O mapa das normas" loading="lazy" width="600" height="525"><figcaption>O mapa das normas</figcaption></figure>
-      <figure><img src="img/suasa.jpg" alt="Página sobre SUASA" loading="lazy" width="600" height="525"><figcaption>SUASA e as três instâncias</figcaption></figure>
-      <figure><img src="img/agrotoxicos.jpg" alt="Página sobre a Lei de Agrotóxicos" loading="lazy" width="600" height="525"><figcaption>Lei 14.785/2023</figcaption></figure>
-      <figure><img src="img/questoes.jpg" alt="Página de questões" loading="lazy" width="600" height="525"><figcaption>20 questões C/E</figcaption></figure>
+    <div class="galeria">
+      <button type="button" class="seta ant" aria-label="Página anterior">‹</button>
+      <div class="shots paginas" aria-label="Páginas do Resumão">
+        <figure><button type="button" class="zoom" data-zoom="img/zoom-mapa.jpg" aria-label="Ampliar: O mapa das normas"><img src="img/mapa.jpg" alt="Página O mapa das normas" loading="lazy" width="600" height="525"><span class="lupa">🔍 Ampliar</span></button><figcaption>O mapa das normas</figcaption></figure>
+        <figure><button type="button" class="zoom" data-zoom="img/zoom-suasa.jpg" aria-label="Ampliar: SUASA e as três instâncias"><img src="img/suasa.jpg" alt="Página sobre SUASA" loading="lazy" width="600" height="525"><span class="lupa">🔍 Ampliar</span></button><figcaption>SUASA e as três instâncias</figcaption></figure>
+        <figure><button type="button" class="zoom" data-zoom="img/zoom-agrotoxicos.jpg" aria-label="Ampliar: Lei 14.785/2023"><img src="img/agrotoxicos.jpg" alt="Página sobre a Lei de Agrotóxicos" loading="lazy" width="600" height="525"><span class="lupa">🔍 Ampliar</span></button><figcaption>Lei 14.785/2023</figcaption></figure>
+        <figure><button type="button" class="zoom" data-zoom="img/zoom-questoes.jpg" aria-label="Ampliar: 20 questões C/E"><img src="img/questoes.jpg" alt="Página de questões" loading="lazy" width="600" height="525"><span class="lupa">🔍 Ampliar</span></button><figcaption>20 questões C/E</figcaption></figure>
+      </div>
+      <button type="button" class="seta prox" aria-label="Próxima página">›</button>
     </div>
-    <p class="dica">↔ Arraste para ver mais páginas</p>
+    <div class="pontos" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    <p class="dica">Toque numa página para ampliar</p>
     <div class="cta-row"><a class="btn js-checkout" href="#oferta">Quero o Resumão completo</a></div>
   </div>
 </section>
@@ -416,6 +444,8 @@
   <div class="wrap">Resumão de Defesa Agropecuária · <span id="ano"></span><br>Material independente, sem vínculo com o MAPA, o INDEA ou bancas. Não substitui a lei nem o edital.</div>
 </footer>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Página ampliada"><button type="button" class="fechar" aria-label="Fechar">✕</button><img alt=""><p>Toque fora para fechar</p></div>
+
 <div class="fixa" id="fixa">
   <div class="info"><b>Resumão de Defesa Agropecuária</b><span class="js-preco-fixa">PDF na hora + Talhão vitalício</span></div>
   <a class="btn js-checkout" href="#oferta">Quero</a>
@@ -500,6 +530,34 @@
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
     }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
     vistos.forEach(function (el) { io.observe(el); });
+  })();
+
+  // Galeria de páginas: setas, pontos e ampliar
+  (function () {
+    var trilho = document.querySelector(".paginas");
+    if (!trilho) return;
+    var figs = trilho.querySelectorAll("figure");
+    var ant = document.querySelector(".seta.ant"), prox = document.querySelector(".seta.prox");
+    var pontos = document.querySelectorAll(".pontos i");
+    function atual() {
+      var c = trilho.scrollLeft + trilho.clientWidth / 2, idx = 0, melhor = 1e9;
+      figs.forEach(function (f, i) { var m = f.offsetLeft + f.offsetWidth / 2 - trilho.offsetLeft; var d = Math.abs(m - c); if (d < melhor) { melhor = d; idx = i; } });
+      return idx;
+    }
+    function ir(i) { i = Math.max(0, Math.min(figs.length - 1, i)); var f = figs[i]; trilho.scrollTo({ left: f.offsetLeft - trilho.offsetLeft - (trilho.clientWidth - f.offsetWidth) / 2, behavior: "smooth" }); }
+    function marca() { var i = atual(); pontos.forEach(function (p, k) { p.classList.toggle("on", k === i); }); ant.disabled = i === 0; prox.disabled = i === figs.length - 1; }
+    ant.onclick = function () { ir(atual() - 1); };
+    prox.onclick = function () { ir(atual() + 1); };
+    trilho.addEventListener("scroll", function () { requestAnimationFrame(marca); }, { passive: true });
+    addEventListener("resize", marca); marca();
+
+    var lb = document.getElementById("lightbox"), lbImg = lb.querySelector("img");
+    function fecha() { lb.classList.remove("on"); }
+    document.querySelectorAll(".zoom").forEach(function (b) {
+      b.onclick = function () { lbImg.src = b.dataset.zoom; lbImg.alt = b.getAttribute("aria-label"); lb.classList.add("on"); };
+    });
+    lb.onclick = function (e) { if (e.target !== lbImg) fecha(); };
+    addEventListener("keydown", function (e) { if (e.key === "Escape") fecha(); });
   })();
 </script>
 </body>
