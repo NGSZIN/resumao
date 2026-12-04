@@ -10,6 +10,7 @@
 <meta property="og:image" content="https://ngszin.github.io/resumao/img/capa.jpg">
 <meta name="theme-color" content="#1f4d31">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
@@ -211,6 +212,39 @@
     .cta-row .btn,.teste .btn{max-width:420px;margin:0 auto}
     .fixa{display:none}
   }
+
+  /* ============ ANIMAÇÕES ============ */
+  @keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .hero .chip,.hero h1,.hero .sub,.hero .comprar,.hero .capa-wrap{animation:entra .8s cubic-bezier(.2,.8,.2,1) both}
+  .hero .capa-wrap{animation-delay:.05s}
+  .hero .chip{animation-delay:.15s}
+  .hero h1{animation-delay:.25s}
+  .hero .sub{animation-delay:.4s}
+  .hero .comprar{animation-delay:.55s}
+  @keyframes flutua{0%,100%{translate:0 0}50%{translate:0 -10px}}
+  .livro{animation:flutua 6s ease-in-out 1s infinite}
+  @keyframes balanca{0%,100%{rotate:0deg}50%{rotate:-8deg}}
+  .badge{animation:balanca 4s ease-in-out 1.2s infinite}
+  @keyframes brilho{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+  .hero h1 em{background:linear-gradient(100deg,#b8903f 0%,#ecd297 20%,#d4ad62 40%,#b8903f 60%,#ecd297 80%,#d4ad62 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:brilho 6s linear infinite}
+  .btn{position:relative;overflow:hidden}
+  .btn:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:reflexo 4s ease-in-out 2s infinite}
+  .btn.ghost:after{display:none}
+  @keyframes reflexo{0%,70%{left:-60%}100%{left:130%}}
+  .js .reveal{opacity:0;translate:0 26px;transition:opacity .7s cubic-bezier(.2,.8,.2,1),translate .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+  .js .reveal.in{opacity:1;translate:0 0}
+  .rc{transition:transform .25s,box-shadow .25s}
+  .rc:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(0,0,0,.18)}
+  .rc .ic{transition:transform .4s}
+  .rc.in .ic{animation:pulo .6s cubic-bezier(.3,1.6,.5,1) calc(var(--d,0s) + .3s) both}
+  @keyframes pulo{from{transform:scale(.4)}to{transform:scale(1)}}
+  .valor .por.in{animation:pop .7s cubic-bezier(.3,1.6,.5,1) .2s both}
+  @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+  .q.ok .sel{animation:acerto .5s ease}
+  .q.err .sel{animation:erro .45s ease}
+  @keyframes acerto{40%{transform:scale(1.06)}}
+  @keyframes erro{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+  @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1!important;translate:none!important}.livro,.badge{animation:none!important}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -413,6 +447,26 @@
   addEventListener("scroll", atualiza, { passive: true });
   addEventListener("resize", atualiza);
   atualiza();
+
+  // Animações ao rolar
+  (function () {
+    var grupos = [".recursos h2", ".rc", ".teste h2", ".quiz", "section h2", ".normas span", ".shots figure", ".ticket", ".valor .por", ".garantia", "details", ".cta-row"];
+    var vistos = new Set();
+    grupos.forEach(function (sel) {
+      var els = document.querySelectorAll(sel);
+      els.forEach(function (el, i) {
+        if (vistos.has(el) || el.closest(".hero")) return;
+        vistos.add(el);
+        if (!el.matches(".valor .por")) el.classList.add("reveal");
+        if (sel === ".rc" || sel === ".normas span" || sel === ".shots figure" || sel === "details") el.style.setProperty("--d", (i % 6) * 0.08 + "s");
+      });
+    });
+    if (!("IntersectionObserver" in window)) { vistos.forEach(function (el) { el.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+    vistos.forEach(function (el) { io.observe(el); });
+  })();
 </script>
 </body>
 </html>
