@@ -226,28 +226,34 @@
   .celular video{display:block;width:100%;aspect-ratio:390/664;object-fit:cover;border-radius:31px;background:#f3f6f1}
   @media (min-width:880px){.demo-grid{grid-template-columns:1fr 1fr;gap:56px}.celular{width:300px}}
 
-  /* ============ GALERIA ============ */
-  .galeria{position:relative}
-  .zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative;border-radius:16px}
-  .zoom .lupa{position:absolute;right:10px;bottom:10px;background:rgba(18,29,22,.85);color:#f3e3b5;font-size:12px;font-weight:700;padding:6px 10px;border-radius:99px}
-  .seta{position:absolute;top:calc(50% - 30px);z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--forest);font-size:26px;line-height:1;box-shadow:var(--shadow);cursor:pointer;display:grid;place-items:center}
-  .seta.ant{left:-6px} .seta.prox{right:-6px}
-  .seta[disabled]{opacity:0;pointer-events:none}
-  .pontos{display:flex;justify-content:center;gap:8px;margin-top:4px}
-  .pontos i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .2s}
+  /* ============ LEQUE DE PÁGINAS ============ */
+  .leque{position:relative;height:clamp(300px,78vw,470px);margin:18px -20px 0;overflow:hidden;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .leque-palco{position:absolute;inset:0}
+  .folha{position:absolute;left:50%;top:44%;width:clamp(190px,56vw,360px);margin:0;cursor:pointer;
+    transform-origin:50% 190%;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s;will-change:transform}
+  .folha img{display:block;width:100%;height:auto;border-radius:10px;background:#fff;border:1px solid var(--line);
+    box-shadow:0 2px 4px rgba(20,37,26,.08),0 18px 40px rgba(20,37,26,.22)}
+  .folha .lupa{position:absolute;right:10px;bottom:10px;background:rgba(18,29,22,.88);color:#f3e3b5;font-size:12px;font-weight:700;padding:6px 10px;border-radius:99px;opacity:0;transition:opacity .3s}
+  .folha.ativa{cursor:zoom-in}
+  .folha.ativa .lupa{opacity:1}
+  .folha:not(.ativa) img{filter:saturate(.85) brightness(.97)}
+  .leque.arrastando .folha{transition:none}
+  .seta{position:absolute;top:calc(44% - 22px);z-index:60;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--forest);font-size:26px;line-height:1;box-shadow:var(--shadow);cursor:pointer;display:grid;place-items:center}
+  .seta.ant{left:12px} .seta.prox{right:12px}
+  .seta[disabled]{opacity:.35;pointer-events:none}
+  .leque-leg{text-align:center;font-weight:800;font-size:16px;color:var(--forest);min-height:24px;margin-top:-6px}
+  .pontos{display:flex;justify-content:center;gap:7px;margin-top:10px}
+  .pontos i{width:8px;height:8px;border-radius:50%;background:#cfd6cd;transition:all .25s;cursor:pointer}
   .pontos i.on{width:22px;border-radius:8px;background:var(--leaf)}
-  .dica{justify-content:center;margin-top:10px}
+  .dica{justify-content:center;text-align:center;margin-top:10px}
   .lightbox{position:fixed;inset:0;z-index:100;background:rgba(10,16,12,.92);display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .25s}
   .lightbox.on{opacity:1;pointer-events:auto}
-  .lightbox img{max-width:min(100%,1000px);max-height:88vh;border-radius:12px;box-shadow:0 30px 60px rgba(0,0,0,.5);transform:scale(.96);transition:transform .25s}
+  .lightbox img{max-width:min(100%,1000px);max-height:84vh;border-radius:12px;box-shadow:0 30px 60px rgba(0,0,0,.5);transform:scale(.96);transition:transform .25s}
   .lightbox.on img{transform:none}
   .lightbox .fechar{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
   .lightbox p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#c8d2c8;font-size:14px;font-weight:600}
-  @media (min-width:880px){
-    .paginas{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;overflow:visible}
-    .paginas figure{max-width:none}
-    .galeria .seta,.pontos{display:none}
-  }
+  @media (min-width:880px){.leque{height:560px;margin:18px 0 0}.folha{width:400px}.seta.ant{left:6%}.seta.prox{right:6%}}
+
   /* ============ ANIMAÇÕES ============ */
   @keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
   .hero .chip,.hero h1,.hero .sub,.hero .comprar,.hero .capa-wrap{animation:entra .8s cubic-bezier(.2,.8,.2,1) both}
@@ -347,18 +353,23 @@
     <div class="normas">
       <span><b>Lei 8.171/91</b> · SUASA</span><span><b>Dec. 24.114/34</b> · Sanidade vegetal</span><span><b>Lei 14.785/23</b> · Agrotóxicos</span><span><b>Lei 10.711/03</b> · Sementes</span><span><b>Lei 9.972/00</b> · Classificação</span><span><b>Lei 6.894/80</b> · Fertilizantes</span><span><b>Lei 14.515/22</b> · Autocontrole</span>
     </div>
-    <div class="galeria">
-      <button type="button" class="seta ant" aria-label="Página anterior">‹</button>
-      <div class="shots paginas" aria-label="Páginas do Resumão">
-        <figure><button type="button" class="zoom" data-zoom="img/zoom-mapa.jpg" aria-label="Ampliar: O mapa das normas"><img src="img/mapa.jpg" alt="Página O mapa das normas" loading="lazy" width="600" height="525"><span class="lupa">🔍 Ampliar</span></button><figcaption>O mapa das normas</figcaption></figure>
-        <figure><button type="button" class="zoom" data-zoom="img/zoom-suasa.jpg" aria-label="Ampliar: SUASA e as três instâncias"><img src="img/suasa.jpg" alt="Página sobre SUASA" loading="lazy" width="600" height="525"><span class="lupa">🔍 Ampliar</span></button><figcaption>SUASA e as três instâncias</figcaption></figure>
-        <figure><button type="button" class="zoom" data-zoom="img/zoom-agrotoxicos.jpg" aria-label="Ampliar: Lei 14.785/2023"><img src="img/agrotoxicos.jpg" alt="Página sobre a Lei de Agrotóxicos" loading="lazy" width="600" height="525"><span class="lupa">🔍 Ampliar</span></button><figcaption>Lei 14.785/2023</figcaption></figure>
-        <figure><button type="button" class="zoom" data-zoom="img/zoom-questoes.jpg" aria-label="Ampliar: 20 questões C/E"><img src="img/questoes.jpg" alt="Página de questões" loading="lazy" width="600" height="525"><span class="lupa">🔍 Ampliar</span></button><figcaption>20 questões C/E</figcaption></figure>
+    <div class="leque" id="leque" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Páginas do Resumão">
+      <div class="leque-palco">
+        <figure class="folha" data-zoom="img/zoom-mapa.jpg" data-leg="O mapa das normas"><img src="img/pg-mapa.jpg" alt="Página do Resumão: O mapa das normas" width="560" height="491" loading="lazy" draggable="false"><span class="lupa">🔍 Ampliar</span></figure>
+        <figure class="folha" data-zoom="img/zoom-suasa.jpg" data-leg="Lei 8.171/1991 · SUASA"><img src="img/pg-suasa.jpg" alt="Página do Resumão: Lei 8.171/1991 · SUASA" width="560" height="491" loading="lazy" draggable="false"><span class="lupa">🔍 Ampliar</span></figure>
+        <figure class="folha" data-zoom="img/zoom-decreto.jpg" data-leg="Decreto 24.114/1934 · Sanidade vegetal"><img src="img/pg-decreto.jpg" alt="Página do Resumão: Decreto 24.114/1934 · Sanidade vegetal" width="560" height="491" loading="lazy" draggable="false"><span class="lupa">🔍 Ampliar</span></figure>
+        <figure class="folha" data-zoom="img/zoom-agrotoxicos.jpg" data-leg="Lei 14.785/2023 · Agrotóxicos"><img src="img/pg-agrotoxicos.jpg" alt="Página do Resumão: Lei 14.785/2023 · Agrotóxicos" width="560" height="491" loading="lazy" draggable="false"><span class="lupa">🔍 Ampliar</span></figure>
+        <figure class="folha" data-zoom="img/zoom-sementes.jpg" data-leg="Lei 10.711/2003 · Sementes e mudas"><img src="img/pg-sementes.jpg" alt="Página do Resumão: Lei 10.711/2003 · Sementes e mudas" width="560" height="491" loading="lazy" draggable="false"><span class="lupa">🔍 Ampliar</span></figure>
+        <figure class="folha" data-zoom="img/zoom-classificacao.jpg" data-leg="Leis 9.972/2000 e 6.894/1980 · Classificação e fertilizantes"><img src="img/pg-classificacao.jpg" alt="Página do Resumão: Leis 9.972/2000 e 6.894/1980 · Classificação e fertilizantes" width="560" height="491" loading="lazy" draggable="false"><span class="lupa">🔍 Ampliar</span></figure>
+        <figure class="folha" data-zoom="img/zoom-autocontrole.jpg" data-leg="Lei 14.515/2022 · Autocontrole"><img src="img/pg-autocontrole.jpg" alt="Página do Resumão: Lei 14.515/2022 · Autocontrole" width="560" height="491" loading="lazy" draggable="false"><span class="lupa">🔍 Ampliar</span></figure>
+        <figure class="folha" data-zoom="img/zoom-questoes.jpg" data-leg="20 questões Certo ou Errado"><img src="img/pg-questoes.jpg" alt="Página do Resumão: 20 questões Certo ou Errado" width="560" height="491" loading="lazy" draggable="false"><span class="lupa">🔍 Ampliar</span></figure>
       </div>
+      <button type="button" class="seta ant" aria-label="Página anterior">‹</button>
       <button type="button" class="seta prox" aria-label="Próxima página">›</button>
     </div>
-    <div class="pontos" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-    <p class="dica">Toque numa página para ampliar</p>
+    <p class="leque-leg" id="leque-leg" aria-live="polite"></p>
+    <div class="pontos" id="leque-pontos" aria-hidden="true"></div>
+    <p class="dica">Arraste, use as setas ou toque numa folha. Toque na da frente para ampliar.</p>
     <div class="cta-row"><a class="btn js-checkout" href="#oferta">Quero o Resumão completo</a></div>
   </div>
 </section>
@@ -514,7 +525,7 @@
 
   // Animações ao rolar
   (function () {
-    var grupos = [".celular", ".demo-lista li", ".recursos h2", ".rc", ".teste h2", ".quiz", "section h2", ".normas span", ".shots figure", ".ticket", ".valor .por", ".garantia", "details", ".cta-row"];
+    var grupos = [".celular", ".demo-lista li", ".recursos h2", ".rc", ".teste h2", ".quiz", "section h2", ".normas span", ".leque", ".ticket", ".valor .por", ".garantia", "details", ".cta-row"];
     var vistos = new Set();
     grupos.forEach(function (sel) {
       var els = document.querySelectorAll(sel);
@@ -532,32 +543,86 @@
     vistos.forEach(function (el) { io.observe(el); });
   })();
 
-  // Galeria de páginas: setas, pontos e ampliar
+  // Leque de páginas: carrossel 3D com clique, arraste e ampliar
   (function () {
-    var trilho = document.querySelector(".paginas");
-    if (!trilho) return;
-    var figs = trilho.querySelectorAll("figure");
-    var ant = document.querySelector(".seta.ant"), prox = document.querySelector(".seta.prox");
-    var pontos = document.querySelectorAll(".pontos i");
-    function atual() {
-      var c = trilho.scrollLeft + trilho.clientWidth / 2, idx = 0, melhor = 1e9;
-      figs.forEach(function (f, i) { var m = f.offsetLeft + f.offsetWidth / 2 - trilho.offsetLeft; var d = Math.abs(m - c); if (d < melhor) { melhor = d; idx = i; } });
-      return idx;
-    }
-    function ir(i) { i = Math.max(0, Math.min(figs.length - 1, i)); var f = figs[i]; trilho.scrollTo({ left: f.offsetLeft - trilho.offsetLeft - (trilho.clientWidth - f.offsetWidth) / 2, behavior: "smooth" }); }
-    function marca() { var i = atual(); pontos.forEach(function (p, k) { p.classList.toggle("on", k === i); }); ant.disabled = i === 0; prox.disabled = i === figs.length - 1; }
-    ant.onclick = function () { ir(atual() - 1); };
-    prox.onclick = function () { ir(atual() + 1); };
-    trilho.addEventListener("scroll", function () { requestAnimationFrame(marca); }, { passive: true });
-    addEventListener("resize", marca); marca();
+    var leque = document.getElementById("leque");
+    if (!leque) return;
+    var folhas = [].slice.call(leque.querySelectorAll(".folha"));
+    var n = folhas.length, atual = 0, auto = null, parado = false;
+    var leg = document.getElementById("leque-leg"), pontosBox = document.getElementById("leque-pontos");
+    var ant = leque.querySelector(".seta.ant"), prox = leque.querySelector(".seta.prox");
+    folhas.forEach(function (_, i) { var d = document.createElement("i"); d.onclick = function () { para(); ir(i); }; pontosBox.appendChild(d); });
+    var pontos = pontosBox.querySelectorAll("i");
+    var largo = matchMedia("(min-width:880px)");
 
-    var lb = document.getElementById("lightbox"), lbImg = lb.querySelector("img");
-    function fecha() { lb.classList.remove("on"); }
-    document.querySelectorAll(".zoom").forEach(function (b) {
-      b.onclick = function () { lbImg.src = b.dataset.zoom; lbImg.alt = b.getAttribute("aria-label"); lb.classList.add("on"); };
+    function desenha(arrasto) {
+      var passo = largo.matches ? 13 : 15;
+      folhas.forEach(function (f, i) {
+        var off = i - atual + (arrasto || 0), a = Math.abs(off);
+        var visivel = a <= 3.2;
+        f.style.transform = "translate(-50%,-50%) rotate(" + off * passo + "deg) translateY(" + a * 10 + "px) scale(" + Math.max(0.62, 1 - a * 0.1) + ")";
+        f.style.zIndex = String(50 - Math.round(a * 10));
+        f.style.opacity = visivel ? String(Math.max(0, 1 - a * 0.18)) : "0";
+        f.style.pointerEvents = visivel ? "auto" : "none";
+        f.classList.toggle("ativa", Math.round(off) === 0 && !arrasto);
+      });
+      pontos.forEach(function (p, i) { p.classList.toggle("on", i === atual); });
+      leg.textContent = folhas[atual].dataset.leg;
+      ant.disabled = atual === 0; prox.disabled = atual === n - 1;
+    }
+    function ir(i) { atual = Math.max(0, Math.min(n - 1, i)); desenha(); }
+    function para() { parado = true; clearInterval(auto); }
+    ant.onclick = function () { para(); ir(atual - 1); };
+    prox.onclick = function () { para(); ir(atual + 1); };
+    leque.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { para(); ir(atual - 1); }
+      if (e.key === "ArrowRight") { para(); ir(atual + 1); }
     });
-    lb.onclick = function (e) { if (e.target !== lbImg) fecha(); };
-    addEventListener("keydown", function (e) { if (e.key === "Escape") fecha(); });
+
+    // arrastar (dedo ou mouse)
+    var x0 = null, dx = 0, moveu = false;
+    leque.addEventListener("pointerdown", function (e) {
+      if (e.target.closest(".seta")) return;
+      x0 = e.clientX; dx = 0; moveu = false;
+    });
+    addEventListener("pointermove", function (e) {
+      if (x0 === null) return;
+      dx = e.clientX - x0;
+      if (Math.abs(dx) > 6) { moveu = true; para(); leque.classList.add("arrastando"); desenha(dx / 140); }
+    });
+    addEventListener("pointerup", function () {
+      if (x0 === null) return;
+      leque.classList.remove("arrastando");
+      if (moveu) { var k = Math.round(dx / 140); if (k === 0 && Math.abs(dx) > 40) k = Math.sign(dx); ir(atual - k); }
+      x0 = null;
+    });
+    addEventListener("pointercancel", function () { x0 = null; leque.classList.remove("arrastando"); desenha(); });
+
+    // clique numa folha: traz para frente; na da frente: amplia
+    var lb = document.getElementById("lightbox"), lbImg = lb.querySelector("img");
+    folhas.forEach(function (f, i) {
+      f.addEventListener("click", function () {
+        if (moveu) return;
+        para();
+        if (i !== atual) { ir(i); return; }
+        lbImg.src = f.dataset.zoom; lbImg.alt = f.dataset.leg; lb.classList.add("on");
+      });
+    });
+    lb.onclick = function (e) { if (e.target !== lbImg) lb.classList.remove("on"); };
+    addEventListener("keydown", function (e) { if (e.key === "Escape") lb.classList.remove("on"); });
+
+    // passa sozinho enquanto ninguém mexe e o leque está na tela
+    var reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduz && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          clearInterval(auto);
+          if (e.isIntersecting && !parado) auto = setInterval(function () { ir(atual === n - 1 ? 0 : atual + 1); }, 3200);
+        });
+      }, { threshold: 0.4 }).observe(leque);
+    }
+    largo.addEventListener ? largo.addEventListener("change", function () { desenha(); }) : null;
+    desenha();
   })();
 </script>
 </body>
